@@ -72,13 +72,6 @@ p{margin:12px 0 0;max-width:34ch;font-size:clamp(17px,2.2vw,20px)}
 .tapme:active{transform:scale(.96)}
 .said{font-family:Caveat,cursive;font-size:28px;color:var(--acc);margin-top:10px;min-height:1em}
 
-@media(min-width:860px){
-  .card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr;align-items:center;gap:56px;padding-inline:7vw}
-  .pic{max-height:72vh}.art{max-height:62vh}
-  .card .pic img{max-height:66vh}
-  #note .paper{max-width:980px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;padding:28px}
-  #note .us{max-height:72vh;max-width:34vw;margin:0}
-  #note .paper .msg{font-size:clamp(22px,1.9vw,28px)}
 }
 .pic img{max-height:46vh}
 
@@ -97,6 +90,7 @@ p{margin:12px 0 0;max-width:34ch;font-size:clamp(17px,2.2vw,20px)}
 #note .paper .msg{font-family:Caveat,cursive;font-size:clamp(25px,4.6vw,32px);line-height:1.25;white-space:pre-line}
 #note .us{display:none;max-width:100%;max-height:42vh;width:auto;height:auto;margin:0 auto 14px;border-radius:4px}
 #note .us.has{display:block}
+#note .paper[hidden]{display:none}
 #note{place-items:center}
 .holdwrap{text-align:center}
 .heart{width:120px;height:120px;border:0;background:none;padding:0;position:relative;touch-action:none}
@@ -137,6 +131,14 @@ p{margin:12px 0 0;max-width:34ch;font-size:clamp(17px,2.2vw,20px)}
 .float{animation:flt 4s ease-in-out infinite}
 @keyframes flt{50%{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:860px){
+  #note .paper:not([hidden]){display:grid}
+  .card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr;align-items:center;gap:56px;padding-inline:7vw}
+  .pic{max-height:72vh}.art{max-height:62vh}
+  .card .pic img{max-height:66vh}
+  #note .paper{max-width:980px;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;padding:28px}
+  #note .us{max-height:72vh;max-width:34vw;margin:0}
+  #note .paper .msg{font-size:clamp(22px,1.9vw,28px)}
 </style>
 </head>
 <body>
